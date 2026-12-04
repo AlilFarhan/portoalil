@@ -62,7 +62,7 @@ export const PORTFOLIO_DATA = {
     socials: {
       whatsapp: "https://wa.me/6285189400556",
       github: "https://github.com/AlilFarhan",
-      instagram: "https://instagram.com/chalilfarhantzy",
+      instagram: "https://instagram.com/aan",
       email: "mailto:chalilfarhan11@gmail.com",
     },
   },
@@ -184,7 +184,7 @@ export const PORTFOLIO_DATA = {
       accentFrom: "#10B981",
       accentTo: "#059669",
       liveUrl: "#contact",
-      repoUrl: "https://github.com/chalil",
+      repoUrl: "https://github.com/AlilFarhan",
     },
     {
       id: "telegram-ai-agent-n8n",
@@ -211,7 +211,7 @@ export const PORTFOLIO_DATA = {
       accentFrom: "#06B6D4",
       accentTo: "#10B981",
       liveUrl: "#contact",
-      repoUrl: "https://github.com/chalil",
+      repoUrl: "https://github.com/AlilFarhan",
     },
     {
       id: "low-waste-eco-store",
