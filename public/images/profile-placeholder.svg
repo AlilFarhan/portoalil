@@ -1,0 +1,47 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1214"/>
+      <stop offset="50%" stop-color="#080B10"/>
+      <stop offset="100%" stop-color="#061318"/>
+    </linearGradient>
+    <radialGradient id="emeraldOrb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 280) rotate(45) scale(420)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanOrb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(590 700) rotate(-30) scale(440)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="avatarStroke" x1="220" y1="220" x2="580" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="silhouetteFill" x1="400" y1="260" x2="400" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#152428"/>
+      <stop offset="100%" stop-color="#090D12"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bgGrad)"/>
+  <rect width="800" height="1000" fill="url(#grid)"/>
+  <rect width="800" height="1000" fill="url(#emeraldOrb)"/>
+  <rect width="800" height="1000" fill="url(#cyanOrb)"/>
+
+  <!-- Decorative Halo Rings -->
+  <circle cx="400" cy="430" r="215" stroke="url(#avatarStroke)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.55"/>
+  <circle cx="400" cy="430" r="170" stroke="#10B981" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Stylized Futuristic Portrait Silhouette -->
+  <path d="M185 930C196 760 282 666 400 666C518 666 604 760 615 930" fill="url(#silhouetteFill)" stroke="url(#avatarStroke)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="400" cy="430" r="118" fill="url(#silhouetteFill)" stroke="url(#avatarStroke)" stroke-width="2.5"/>
+
+  <!-- Minimal Visor / Tech Accent -->
+  <path d="M332 422C355 406 445 406 468 422" stroke="#34D399" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="400" cy="765" r="5" fill="#10B981"/>
+  <path d="M400 780V850" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>
