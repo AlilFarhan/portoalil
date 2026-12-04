@@ -6,10 +6,14 @@ import { ArrowRight, MessageSquareText, Terminal } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import InteractiveWordReveal from "@/components/motion/InteractiveWordReveal";
 import MagneticButton from "@/components/motion/MagneticButton";
-import ProfileTiltCard from "@/components/motion/ProfileTiltCard";
+import EditorialOrbitalArtboard from "@/components/motion/EditorialOrbitalArtboard";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  isReady?: boolean;
+}
+
+export default function HeroSection({ isReady = true }: HeroSectionProps) {
   const { scrollTo } = useSmoothScroll();
 
   const handleScrollTo = (
@@ -26,13 +30,17 @@ export default function HeroSection() {
       className="relative z-10 mx-auto flex min-h-screen max-w-6xl items-center px-4 pb-20 pt-28 sm:px-6 lg:pt-32"
     >
       <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left Column: Badge, Per-Line Headline, Interactive Word-by-Word Reveal, Magnetic CTAs */}
-        <div className="lg:col-span-7">
+        {/* Left Column: Editorial Badge, Headline, Interactive Word-by-Word Reveal & Magnetic CTAs */}
+        <div className="lg:col-span-6">
           {/* Eyebrow Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{
+              duration: 0.65,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-md"
           >
             <Terminal className="h-3.5 w-3.5 text-emerald-400" />
@@ -40,17 +48,21 @@ export default function HeroSection() {
           </motion.div>
 
           {/* Staggered Line-by-Line Masked Headline */}
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.45rem] lg:leading-[1.12]">
+          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
             {PORTFOLIO_DATA.hero.headlineLines.map((line, index) => {
               const isAccentLine = index === 1;
               return (
                 <span key={line} className="block overflow-hidden pb-1">
                   <motion.span
                     initial={{ opacity: 0, y: "100%", filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+                    animate={
+                      isReady
+                        ? { opacity: 1, y: "0%", filter: "blur(0px)" }
+                        : { opacity: 0, y: "100%", filter: "blur(6px)" }
+                    }
                     transition={{
-                      duration: 0.78,
-                      delay: 0.1 + index * 0.11,
+                      duration: 0.82,
+                      delay: 0.14 + index * 0.11,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={
@@ -69,16 +81,17 @@ export default function HeroSection() {
           {/* Interactive Word-by-Word Reveal on Click */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{
-              duration: 0.75,
-              delay: 0.42,
+              duration: 0.78,
+              delay: 0.46,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-6 max-w-2xl"
+            className="mt-6 max-w-xl"
           >
             <InteractiveWordReveal
               text={PORTFOLIO_DATA.hero.interactivePrompts}
+              triggerKey={isReady ? "ready" : "loading"}
               clickable={true}
               className="text-sm text-zinc-300 sm:text-base"
               highlightWords={[
@@ -97,10 +110,10 @@ export default function HeroSection() {
           {/* Magnetic CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{
-              duration: 0.75,
-              delay: 0.56,
+              duration: 0.78,
+              delay: 0.58,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="mt-8 flex flex-wrap items-center gap-4"
@@ -131,9 +144,9 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right Column: 3D Magnetic Tilt Profile Card */}
-        <div className="lg:col-span-5">
-          <ProfileTiltCard />
+        {/* Right Column: Editorial Orbital Artboard + Emerald Planet + Profile Photo */}
+        <div className="lg:col-span-6">
+          <EditorialOrbitalArtboard isReady={isReady} />
         </div>
       </div>
     </section>

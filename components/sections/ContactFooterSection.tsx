@@ -124,13 +124,13 @@ export default function ContactFooterSection() {
                 },
                 {
                   label: "GitHub",
-                  handle: "@chalil",
+                  handle: `@${PORTFOLIO_DATA.personal.socials.github.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "")}`,
                   href: PORTFOLIO_DATA.personal.socials.github,
                   icon: <Github className="h-5 w-5 text-zinc-200" />,
                 },
                 {
                   label: "Instagram",
-                  handle: "@chalil",
+                  handle: `@${PORTFOLIO_DATA.personal.socials.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/$/, "")}`,
                   href: PORTFOLIO_DATA.personal.socials.instagram,
                   icon: <Instagram className="h-5 w-5 text-cyan-400" />,
                 },

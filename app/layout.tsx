@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${plusJakarta.variable} dark`}>
-      <body className="min-h-screen bg-[#060608] font-sans text-zinc-100 antialiased">
+      <body className="min-h-screen bg-[#050507] font-sans text-zinc-100 antialiased">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

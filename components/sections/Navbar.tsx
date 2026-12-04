@@ -12,7 +12,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import MagneticButton from "@/components/motion/MagneticButton";
 
-export default function Navbar() {
+export default function Navbar({ isReady = true }: { isReady?: boolean }) {
   const { scrollTo } = useSmoothScroll();
   const { scrollY } = useScroll();
   const [activeHash, setActiveHash] = useState("#hero");
@@ -21,8 +21,8 @@ export default function Navbar() {
   // Scroll-linked dynamic shrink & glass intensification
   const navScale = useTransform(scrollY, [0, 220], [1, 0.975]);
   const navY = useTransform(scrollY, [0, 220], [0, -2]);
-  const navBgOpacity = useTransform(scrollY, [0, 220], [0.58, 0.86]);
-  const borderOpacity = useTransform(scrollY, [0, 220], [0.1, 0.2]);
+  const navBgOpacity = useTransform(scrollY, [0, 220], [0.58, 0.88]);
+  const borderOpacity = useTransform(scrollY, [0, 220], [0.1, 0.22]);
 
   useEffect(() => {
     const sectionIds = PORTFOLIO_DATA.navigation.map((n) =>
@@ -56,23 +56,23 @@ export default function Navbar() {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6 sm:pt-5">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4 sm:px-6 sm:pt-5">
       <motion.nav
         initial={{ y: -28, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        animate={isReady ? { y: 0, opacity: 1 } : { y: -28, opacity: 0 }}
+        transition={{ duration: 0.78, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
         style={{
           scale: navScale,
           y: navY,
         }}
         aria-label="Navigasi Utama"
-        className="pointer-events-auto relative flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#090B10]/75 px-4 py-2.5 shadow-[0_16px_50px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:px-5"
+        className="pointer-events-auto relative flex w-full max-w-5xl items-center justify-between gap-3 rounded-full border border-white/10 bg-[#080A10]/75 px-4 py-2.5 shadow-[0_16px_50px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:px-5"
       >
         {/* Dynamic Scroll-Linked Subtle Border & Backdrop Enhancer */}
         <motion.div
           aria-hidden="true"
           style={{ opacity: navBgOpacity }}
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#07090E]"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#06080D]"
         />
         <motion.div
           aria-hidden="true"
@@ -81,21 +81,23 @@ export default function Navbar() {
         />
 
         {/* Brand + Pulsing Available Status */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, "#hero")}
-            className="group flex items-center gap-2.5 text-sm font-bold tracking-[0.18em] text-white transition-colors hover:text-emerald-300"
+            className="group flex min-w-0 items-center gap-2.5 text-xs font-bold tracking-[0.06em] text-white transition-colors hover:text-emerald-300 sm:text-sm"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/25 to-cyan-400/20 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/25 to-cyan-400/20 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
               <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-xs font-extrabold tracking-normal text-transparent">
                 C
               </span>
             </span>
-            <span>{PORTFOLIO_DATA.personal.name}</span>
+            <span className="max-w-[145px] truncate sm:max-w-[210px] lg:max-w-none">
+              {PORTFOLIO_DATA.personal.name}
+            </span>
           </a>
 
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 sm:inline-flex">
+          <div className="hidden shrink-0 items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 xl:inline-flex">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -138,7 +140,7 @@ export default function Navbar() {
         </ul>
 
         {/* Right CTA & Mobile Menu Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <MagneticButton
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}

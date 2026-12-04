@@ -45,9 +45,26 @@ export interface TechStackItem {
   accent: string;
 }
 
+export interface OrbitalThoughtCard {
+  id: string;
+  angle: 45 | 135 | 225 | 315;
+  lead: string;
+  sub: string;
+}
+
 export const PORTFOLIO_DATA = {
+  preloader: {
+    durationMs: 2200,
+    statuses: [
+      "INITIALIZING CREATIVE SPACE...",
+      "LOADING MODULES...",
+      "CHALIL.DEV READY",
+    ],
+  },
+
   personal: {
     name: "Muhammad Chalil Farhan",
+    shortBrand: "CHALIL.DEV",
     fullName: "Muhammad Chalil Farhan",
     role: "Full-Stack Web Developer, AI Automation Builder & Creative Content Creator",
     shortRole: "Full-Stack & AI Builder",
@@ -98,6 +115,40 @@ export const PORTFOLIO_DATA = {
     floatingBadges: {
       topRight: "Full-Stack & AI Builder",
       bottomLeft: "Banda Aceh, ID",
+    },
+    orbitalArtboard: {
+      cornerLabels: {
+        topLeft: "CREATIVE SPACE",
+        topRight: "WEB / AI",
+        bottomLeft: "EXPLORING DIGITAL IDEAS",
+        bottomRight: "EST. WITH CURIOSITY",
+      },
+      thoughtCards: [
+        {
+          id: "curiosity",
+          angle: 45,
+          lead: "Rasa ingin tahu.",
+          sub: "Awal dari segalanya.",
+        },
+        {
+          id: "small-steps",
+          angle: 135,
+          lead: "Langkah kecil.",
+          sub: "Menuju karya bermakna.",
+        },
+        {
+          id: "keep-learning",
+          angle: 225,
+          lead: "Terus belajar.",
+          sub: "Terus bertumbuh.",
+        },
+        {
+          id: "one-idea",
+          angle: 315,
+          lead: "Satu ide.",
+          sub: "Banyak kemungkinan.",
+        },
+      ] as OrbitalThoughtCard[],
     },
   },
 
